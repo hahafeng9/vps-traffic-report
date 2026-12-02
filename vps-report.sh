@@ -97,7 +97,7 @@ UP=$(uptime -p 2>/dev/null | sed 's/^up //')
 LOAD=$(awk '{print $1", "$2", "$3}' /proc/loadavg)
 
 REPORT="📊 VPS 流量日报
-🖥 主机名：$(hostname)
+🖥 机器：${MACHINE_NAME:-$(hostname)}
 🌍 地区：${GEO}
 📍 IP：${IP4}${IP6:+ / ${IP6}}
 💻 系统：${OS} · 内核 ${KERNEL} · ${ARCH}

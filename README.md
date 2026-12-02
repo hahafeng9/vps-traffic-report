@@ -8,7 +8,13 @@
 bash <(curl -fsSL https://raw.githubusercontent.com/hahafeng9/vps-traffic-report/main/install.sh)
 ```
 
-安装脚本会：下载 `vps-report.sh` 到 `$HOME`、尝试安装 vnstat（精确流量统计，需要 root + apt）、设置每天 00:05 的 cron 把日报写进 `~/.vps-report/daily.log`。
+安装时有交互界面，依次填三项（都有默认值，一路回车也行）：
+
+- **机器名称**：显示在日报标题里分辨机器；不填自动用主机名
+- **TG Bot Token**：不填用仓库 `tg.conf` 里的默认机器人
+- **TG Chat ID**：不填用仓库 `tg.conf` 里的默认 ID
+
+填完自动发一条 TG 测试消息验证。安装脚本还会：下载 `vps-report.sh` 到 `$HOME`、尝试安装 vnstat（精确流量统计，需要 root + apt）、设置每天 00:05 的 cron 把日报写进 `~/.vps-report/daily.log` 并推送 TG。无终端环境（脚本化安装）则静默用默认值装。
 
 ## 手动运行
 
