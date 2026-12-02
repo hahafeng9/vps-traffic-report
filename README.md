@@ -39,20 +39,9 @@ bash ~/vps-report.sh --install-cron  # 只设置每日 cron
 
 ## Telegram 推送
 
-日报可以每天自动推送到你的 Telegram：
+仓库根目录的 `tg.conf` 就是 TG 配置（作者自用），安装脚本会自动拉取到每台 VPS 的 `~/.vps-report/tg.conf`（权限 600），装好即推，不用再填。每天 00:05 的 cron 自动推送；手动运行也会推，加 `--no-tg` 只打印不推；`bash ~/vps-report.sh --test-tg` 可发测试消息验证。
 
-1. 找 [@BotFather](https://t.me/BotFather) 建一个机器人，拿到 Bot Token。
-2. 给机器人发一句话，再打开 `https://api.telegram.org/bot<你的Token>/getUpdates`，里面的 `chat.id` 就是你的 Chat ID。
-3. 把两项填进 VPS 上的 `~/.vps-report/tg.conf`（安装脚本已生成模板，权限 600）：
-
-```
-TG_BOT_TOKEN=123456:ABC-xxxx
-TG_CHAT_ID=123456789
-```
-
-4. 验证：`bash ~/vps-report.sh --test-tg`，收到测试消息即成功。之后每天 00:05 的 cron 会自动推送；手动运行也会推送，加 `--no-tg` 只打印不推。
-
-Token 只存在每台 VPS 本地的配置文件里，不进代码仓库。
+Fork 自用：把 `tg.conf` 换成你自己的机器人（[@BotFather](https://t.me/BotFather) 建机器人拿 Token；给机器人发一句话后打开 `https://api.telegram.org/bot<Token>/getUpdates` 看 `chat.id`)。
 
 ## 说明
 
